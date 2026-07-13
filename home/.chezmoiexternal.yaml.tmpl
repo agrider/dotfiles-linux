@@ -1,0 +1,119 @@
+{{- $gitTag := "" -}}
+{{- $gitTagFound := false -}}
+{{- range gitHubTags "git/git" -}}
+{{- if and (not $gitTagFound) (regexMatch "^v[0-9]+\\.[0-9]+\\.[0-9]+$" .Name) -}}
+{{- $gitTag = .Name -}}
+{{- $gitTagFound = true -}}
+{{- end -}}
+{{- end -}}
+{{- $forgitTag := "" -}}
+{{- $forgitTagFound := false -}}
+{{- range gitHubTags "wfxr/forgit" -}}
+{{- if and (not $forgitTagFound) (regexMatch "^[0-9]+\\.[0-9]+\\.[0-9]+$" .Name) -}}
+{{- $forgitTag = .Name -}}
+{{- $forgitTagFound = true -}}
+{{- end -}}
+{{- end -}}
+{{- $catppuccinTmuxTag := "" -}}
+{{- $catppuccinTmuxTagFound := false -}}
+{{- range gitHubTags "catppuccin/tmux" -}}
+{{- if and (not $catppuccinTmuxTagFound) (regexMatch "^v[0-9]+\\.[0-9]+\\.[0-9]+$" .Name) -}}
+{{- $catppuccinTmuxTag = .Name -}}
+{{- $catppuccinTmuxTagFound = true -}}
+{{- end -}}
+{{- end -}}
+
+".config/bash/completions/git-completion.bash":
+  type: file
+  url: "https://raw.githubusercontent.com/git/git/{{ $gitTag }}/contrib/completion/git-completion.bash"
+  refreshPeriod: "168h"
+
+".config/forgit":
+  type: archive
+  url: "https://github.com/wfxr/forgit/archive/refs/tags/{{ $forgitTag }}.tar.gz"
+  exact: true
+  stripComponents: 1
+  refreshPeriod: "168h"
+
+".config/ranger/colorschemes/dracula.py":
+  type: file
+  url: "https://raw.githubusercontent.com/dracula/ranger/master/dracula.py"
+  refreshPeriod: "168h"
+
+".config/atuin/themes/catppuccin-mocha-blue.toml":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/atuin/refs/heads/main/themes/mocha/catppuccin-mocha-blue.toml"
+  refreshPeriod: "168h"
+
+".config/bat/themes/Catppuccin Frappe.tmTheme":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20Frappe.tmTheme"
+  refreshPeriod: "168h"
+
+".config/bat/themes/Catppuccin Latte.tmTheme":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20Latte.tmTheme"
+  refreshPeriod: "168h"
+
+".config/bat/themes/Catppuccin Macchiato.tmTheme":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20Macchiato.tmTheme"
+  refreshPeriod: "168h"
+
+".config/bat/themes/Catppuccin Mocha.tmTheme":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20Mocha.tmTheme"
+  refreshPeriod: "168h"
+
+".config/btop/themes/catppuccin_mocha.theme":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/btop/main/themes/catppuccin_mocha.theme"
+  refreshPeriod: "168h"
+
+".config/eza/theme.yml":
+  type: file
+  url: "https://raw.githubusercontent.com/eza-community/eza-themes/main/themes/catppuccin-mocha.yml"
+  refreshPeriod: "168h"
+
+".config/glamour/catppuccin-mocha.json":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/glamour/main/themes/catppuccin-mocha.json"
+  refreshPeriod: "168h"
+
+".config/k9s/skins/catppuccin-mocha.yaml":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/k9s/main/dist/catppuccin-mocha.yaml"
+  refreshPeriod: "168h"
+
+".config/lazygit/config.yml":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/lazygit/main/themes-mergable/mocha/blue.yml"
+  refreshPeriod: "168h"
+
+".local/lib/jq":
+  type: archive
+  url: "https://github.com/fadado/JBOL/archive/refs/heads/master.tar.gz"
+  exact: false
+  stripComponents: 2
+  include:
+  - "*/fadado.github.io/**"
+  refreshPeriod: "168h"
+
+".config/tmux/plugins/catppuccin/tmux":
+  type: archive
+  url: "https://github.com/catppuccin/tmux/archive/refs/tags/{{ $catppuccinTmuxTag }}.tar.gz"
+  exact: true
+  stripComponents: 1
+  refreshPeriod: "168h"
+
+".local/share/tmux/plugins/tpm":
+  type: archive
+  url: "https://github.com/tmux-plugins/tpm/archive/refs/heads/master.tar.gz"
+  exact: true
+  stripComponents: 1
+  refreshPeriod: "168h"
+
+".config/zellij/themes/catppuccin.kdl":
+  type: file
+  url: "https://raw.githubusercontent.com/catppuccin/zellij/main/catppuccin.kdl"
+  refreshPeriod: "168h"

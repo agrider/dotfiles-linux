@@ -1,0 +1,39 @@
+# ~/.bashrc: interactive Bash setup.
+
+if [ -n "${HOME:-}" ]; then
+  export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+  export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+  export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+  export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+fi
+
+case $- in
+  *i*) ;;
+  *) return 0 2>/dev/null || exit 0 ;;
+esac
+
+if [ -r /etc/bash.bashrc ]; then
+  . /etc/bash.bashrc
+elif [ -r /etc/bashrc ]; then
+  . /etc/bashrc
+fi
+
+for file in \
+  "$XDG_CONFIG_HOME/bash/init/platform.bash" \
+  "$XDG_CONFIG_HOME/bash/init/env.bash" \
+  "$XDG_CONFIG_HOME/bash/init/gpg-agent.bash" \
+  "$XDG_CONFIG_HOME/bash/init/options.bash" \
+  "$XDG_CONFIG_HOME/bash/init/history.bash" \
+  "$XDG_CONFIG_HOME/bash/init/line-editor.bash" \
+  "$XDG_CONFIG_HOME/bash/init/cache.bash" \
+  "$XDG_CONFIG_HOME/bash/init/completion.bash" \
+  "$XDG_CONFIG_HOME/bash/init/user-modules.bash" \
+  "$XDG_CONFIG_HOME/bash/init/tools.bash" \
+  "$XDG_CONFIG_HOME/bash/init/keybinds.bash" \
+  "$XDG_CONFIG_HOME/bash/init/prompt.bash" \
+  "$XDG_CONFIG_HOME/bash/init/multiplexer.bash" \
+  "$XDG_CONFIG_HOME/bash/init/finalize.bash"
+do
+  [ -r "$file" ] && . "$file"
+done
+unset file

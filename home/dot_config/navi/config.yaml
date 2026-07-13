@@ -1,0 +1,38 @@
+# THIS IS EXPERIMENTAL
+# the config file schema may change at any time
+
+style:
+  tag:
+    color: blue # text color. possible values: https://bit.ly/3gloNNI
+    width_percentage: 20 # column width relative to the terminal window
+    min_width: 12 # minimum column width as number of characters
+  comment:
+    color: cyan
+    width_percentage: 40
+    min_width: 25
+  snippet:
+    color: white
+    width_percentage: 40
+    min_width: 25
+finder:
+  command: fzf # equivalent to the --finder option
+  # overrides: --tac # equivalent to the --fzf-overrides option
+  # overrides_var: --tac # equivalent to the --fzf-overrides-var option
+
+# cheats:
+#   paths:
+#     - /path/to/some/dir # on unix-like os
+#     - F:\\path\\to\\dir # on Windows
+
+# search:
+#   tags: git,!checkout # equivalent to the --tag-rules option
+
+client:
+  tealdeer: true # enables tealdeer support for navi --tldr
+
+shell:
+  # Shell used for shell out. Possible values: bash, zsh, dash, ...
+  # For Windows, use `cmd.exe` instead.
+  command: zsh
+
+  # finder_command: bash # similar, but for fzf's internals

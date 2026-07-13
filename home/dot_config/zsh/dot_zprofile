@@ -1,0 +1,10 @@
+typeset -gU cdpath fpath mailpath path
+
+for file in \
+  "$ZDOTDIR/init/platform.zsh" \
+  "$ZDOTDIR/init/env.zsh" \
+  "$ZDOTDIR/init/login.zsh"
+do
+  [[ -r "$file" ]] && source "$file"
+done
+unset file

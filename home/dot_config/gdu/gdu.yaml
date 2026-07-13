@@ -1,0 +1,23 @@
+show-item-count: true
+no-delete: true
+
+style:
+  footer:
+    text-color: "#11111b"
+    background-color: "#89b4fa"
+    number-color: "#1e1e2e"
+  header:
+    text-color: "#11111b"
+    background-color: "#89b4fa"
+  result-row:
+    number-color: "#f9e2af"
+    directory-color: "#89b4fa"
+  selected-row:
+    text-color: "#11111b"
+    background-color: "#89b4fa"
+  marked:
+    text-color: "#11111b"
+    background-color: "#cba6f7"
+  progress-modal:
+    show-disk-progress-bar: true
+  show-bar-percentage: true

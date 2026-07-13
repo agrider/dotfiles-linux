@@ -1,0 +1,6 @@
+[user]
+	email =
+	name =
+[include]
+	path = credentials
+	path = safedirs

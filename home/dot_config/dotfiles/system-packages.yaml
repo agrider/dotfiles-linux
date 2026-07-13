@@ -1,0 +1,452 @@
+package_managers:
+  - name: apt
+    commands: ['apt-get', 'apt', 'apt-fast']
+    update_cmd: ['env', 'DEBIAN_FRONTEND=noninteractive', 'APT_LISTCHANGES_FRONTEND=none', '{command}', 'update']
+    install_cmd: ['env', 'DEBIAN_FRONTEND=noninteractive', 'APT_LISTCHANGES_FRONTEND=none', '{command}', 'install', '-y', '--no-install-recommends', '{packages}']
+    repo_setup_cmds:
+      - cmd: ['install', '-d', '-m', '0755', '{repo_keyring_dir}']
+        privileged: true
+      - cmd: ['curl', '-fsSL', '{repo_key_url}', '-o', '{repo_key_tmp}']
+      - cmd: ['gpg', '--batch', '--yes', '--dearmor', '-o', '{repo_key_tmp_gpg}', '{repo_key_tmp}']
+      - cmd: ['install', '-m', '0644', '{repo_key_tmp_gpg}', '{repo_keyring}']
+        privileged: true
+      - cmd: ['install', '-m', '0644', '{repo_source_tmp}', '{repo_source_file}']
+        privileged: true
+  - name: dnf
+    commands: ['dnf']
+    install_cmd: ['{command}', 'install', '-y', '{packages}']
+  - name: yum
+    commands: ['yum']
+    install_cmd: ['{command}', 'install', '-y', '{packages}']
+  - name: pacman
+    commands: ['pacman']
+    install_cmd: ['{command}', '-S', '--needed', '--noconfirm', '{packages}']
+  - name: zypper
+    commands: ['zypper']
+    install_cmd: ['{command}', '--non-interactive', 'install', '{packages}']
+  - name: apk
+    commands: ['apk']
+    install_cmd: ['{command}', 'add', '{packages}']
+  - name: brew
+    commands: ['brew']
+    install_cmd: ['{command}', 'install', '{packages}']
+
+packages:
+  aria2: {}
+  atool: {}
+  bash: {}
+  bison: {}
+  bsdtar:
+    commands: ['bsdtar']
+    apt:
+      package: libarchive-tools
+    pacman:
+      package: libarchive
+    apk:
+      package: libarchive-tools
+    brew:
+      package: libarchive
+  bzip2: {}
+  c++:
+    commands: ['c++']
+    apt:
+      package: build-essential
+    dnf:
+      package: gcc-c++
+    yum:
+      package: gcc-c++
+    pacman:
+      package: base-devel
+    zypper:
+      package: gcc-c++
+    apk:
+      package: build-base
+    brew:
+      package: gcc
+  catdoc: {}
+  cc:
+    commands: ['cc']
+    apt:
+      package: build-essential
+    dnf:
+      package: gcc
+    yum:
+      package: gcc
+    pacman:
+      package: base-devel
+    zypper:
+      package: gcc
+    apk:
+      package: build-base
+    brew:
+      package: gcc
+  cmake: {}
+  curl: {}
+  djvulibre:
+    commands: ['djvutxt']
+    apt:
+      package: djvulibre-bin
+  exiftool:
+    commands: ['exiftool']
+    apt:
+      package: libimage-exiftool-perl
+    dnf:
+      package: perl-Image-ExifTool
+    yum:
+      package: perl-Image-ExifTool
+    pacman:
+      package: perl-image-exiftool
+    zypper:
+      package: perl-Image-ExifTool
+    apk:
+      package: perl-image-exiftool
+  ffplay:
+    commands: ['ffplay']
+    package: ffmpeg
+  ffmpegthumbnailer: {}
+  file: {}
+  find:
+    commands: ['find']
+    package: findutils
+  fish: {}
+  gem:
+    commands: ['gem']
+    apt:
+      package: ruby-full
+    dnf:
+      package: rubygems
+    yum:
+      package: rubygems
+    pacman:
+      package: ruby
+    zypper:
+      package: ruby
+    apk:
+      package: ruby
+    brew:
+      package: ruby
+  git: {}
+  gpg:
+    commands: ['gpg']
+    dnf:
+      package: gnupg2
+    yum:
+      package: gnupg2
+    pacman:
+      package: gnupg
+    zypper:
+      package: gpg2
+    apk:
+      package: gnupg
+    brew:
+      package: gnupg
+  grc: {}
+  highlight: {}
+  imagemagick:
+    commands: ['convert']
+    dnf:
+      package: ImageMagick
+    yum:
+      package: ImageMagick
+    zypper:
+      package: ImageMagick
+  install:
+    commands: ['install']
+    package: coreutils
+  jq: {}
+  libdrm:
+    apt:
+      package: libdrm-dev
+    dnf:
+      package: libdrm-devel
+    yum:
+      package: libdrm-devel
+    pacman:
+      package: libdrm
+    zypper:
+      package: libdrm-devel
+    apk:
+      package: libdrm-dev
+  libcurl:
+    apt:
+      package: libcurl4-openssl-dev
+    dnf:
+      package: libcurl-devel
+    yum:
+      package: libcurl-devel
+    pacman:
+      package: curl
+    zypper:
+      package: libcurl-devel
+    apk:
+      package: curl-dev
+    brew:
+      package: curl
+  libevent:
+    apt:
+      package: libevent-dev
+    dnf:
+      package: libevent-devel
+    yum:
+      package: libevent-devel
+    zypper:
+      package: libevent-devel
+    apk:
+      package: libevent-dev
+  libsystemd:
+    apt:
+      package: libsystemd-dev
+    dnf:
+      package: systemd-devel
+    yum:
+      package: systemd-devel
+    pacman:
+      package: systemd
+    zypper:
+      package: systemd-devel
+  libudev:
+    apt:
+      package: libudev-dev
+    dnf:
+      package: systemd-devel
+    yum:
+      package: systemd-devel
+    pacman:
+      package: systemd
+    zypper:
+      package: systemd-devel
+    apk:
+      package: eudev-dev
+  libunwind:
+    apt:
+      package: libunwind-dev
+    dnf:
+      package: libunwind-devel
+    yum:
+      package: libunwind-devel
+    zypper:
+      package: libunwind-devel
+    apk:
+      package: libunwind-dev
+  make:
+    commands: ['make']
+    apt:
+      package: build-essential
+    pacman:
+      package: base-devel
+  mediainfo: {}
+  mpv: {}
+  ncurses:
+    apt:
+      package: libncurses-dev
+    dnf:
+      package: ncurses-devel
+    yum:
+      package: ncurses-devel
+    zypper:
+      package: ncurses-devel
+    apk:
+      package: ncurses-dev
+  ninja:
+    commands: ['ninja']
+    apt:
+      package: ninja-build
+    dnf:
+      package: ninja-build
+    yum:
+      package: ninja-build
+  nushell:
+    commands: ['nu']
+    apt:
+      repo_setup_args:
+        repo_key_url: https://apt.fury.io/nushell/gpg.key
+        repo_keyring: /etc/apt/keyrings/nushell.gpg
+        repo_source_file: /etc/apt/sources.list.d/nushell.list
+        repo_source: deb [signed-by=/etc/apt/keyrings/nushell.gpg] https://apt.fury.io/nushell/ /
+  odt2txt: {}
+  playerctl: {}
+  pkg-config:
+    commands: ['pkg-config']
+    dnf:
+      package: pkgconf-pkg-config
+    yum:
+      package: pkgconfig
+    pacman:
+      package: pkgconf
+    apk:
+      package: pkgconf
+  poppler:
+    commands: ['pdftotext']
+    apt:
+      package: poppler-utils
+    dnf:
+      package: poppler-utils
+    yum:
+      package: poppler-utils
+    zypper:
+      package: poppler-tools
+    apk:
+      package: poppler-utils
+  potrace: {}
+  python3: {}
+  python3-chardet:
+    pacman:
+      package: python-chardet
+    apk:
+      package: py3-chardet
+    brew:
+      package: python-chardet
+  python3-pip:
+    pacman:
+      package: python-pip
+    apk:
+      package: py3-pip
+    brew:
+      package: python
+  python3-pynvim:
+    dnf:
+      package: python3-neovim
+    yum:
+      package: python3-neovim
+    pacman:
+      package: python-pynvim
+    zypper:
+      package: python3-neovim
+    apk:
+      package: py3-pynvim
+    brew:
+      package: pynvim
+  python3-venv:
+    dnf:
+      package: python3
+    yum:
+      package: python3
+    pacman:
+      package: python
+    zypper:
+      package: python3
+    apk:
+      package: python3
+    brew:
+      package: python
+  rsvg-convert:
+    commands: ['rsvg-convert']
+    apt:
+      package: librsvg2-bin
+    dnf:
+      package: librsvg2-tools
+    yum:
+      package: librsvg2-tools
+    pacman:
+      package: librsvg
+    zypper:
+      package: librsvg-tools
+    apk:
+      package: librsvg
+    brew:
+      package: librsvg
+  ruby: {}
+  ruby-dev:
+    dnf:
+      package: ruby-devel
+    yum:
+      package: ruby-devel
+    pacman:
+      package: ruby
+    zypper:
+      package: ruby-devel
+    brew:
+      package: ruby
+  sed: {}
+  sqlite3:
+    commands: ['sqlite3']
+    dnf:
+      package: sqlite
+    yum:
+      package: sqlite
+    pacman:
+      package: sqlite
+    apk:
+      package: sqlite
+    brew:
+      package: sqlite
+  sqlite3-dev:
+    apt:
+      package: libsqlite3-dev
+    dnf:
+      package: sqlite-devel
+    yum:
+      package: sqlite-devel
+    pacman:
+      package: sqlite
+    zypper:
+      package: sqlite3-devel
+    apk:
+      package: sqlite-dev
+    brew:
+      package: sqlite
+  tar: {}
+  trash-put:
+    commands: ['trash-put']
+    apt:
+      package: trash-cli
+    dnf:
+      package: trash-cli
+    yum:
+      package: trash-cli
+    pacman:
+      package: trash-cli
+    zypper:
+      package: trash-cli
+    apk:
+      package: trash-cli
+    brew:
+      package: trash-cli
+  unzip: {}
+  unrar: {}
+  w3m: {}
+  wl-clipboard:
+    commands: ['wl-copy', 'wl-paste']
+  xdg-open:
+    commands: ['xdg-open']
+    apt:
+      package: xdg-utils
+    dnf:
+      package: xdg-utils
+    yum:
+      package: xdg-utils
+    pacman:
+      package: xdg-utils
+    zypper:
+      package: xdg-utils
+    apk:
+      package: xdg-utils
+  xlsx2csv:
+    commands: ['xlsx2csv']
+    dnf:
+      package: python3-xlsx2csv
+    yum:
+      package: python3-xlsx2csv
+    zypper:
+      package: python3-xlsx2csv
+    apk:
+      package: py3-xlsx2csv
+  xclip: {}
+  xsel: {}
+  xz:
+    commands: ['xz']
+    apt:
+      package: xz-utils
+  zlib:
+    apt:
+      package: zlib1g-dev
+    dnf:
+      package: zlib-devel
+    yum:
+      package: zlib-devel
+    zypper:
+      package: zlib-devel
+    apk:
+      package: zlib-dev
+  zstd: {}
+  zsh: {}

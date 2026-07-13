@@ -1,0 +1,14 @@
+#!/bin/sh
+
+if [ -z "${HOME:-}" ]; then
+  printf '%s\n' 'emoji-picker: HOME is required to locate fzf-find' >&2
+  exit 1
+fi
+
+target="$HOME/.local/bin/fzf-find"
+if [ ! -x "$target" ]; then
+  printf '%s\n' "emoji-picker: fzf-find is not executable: $target" >&2
+  exit 1
+fi
+
+DOTFILES_FZF_FIND_PROGRAM=emoji-picker exec "$target" --emoji "$@"

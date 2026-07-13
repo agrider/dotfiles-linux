@@ -1,0 +1,181 @@
+env:
+  general:
+    literals:
+      BAT_PAGER: "less -RF"
+      DO_NO_TRACK: "1"
+      EDITOR: "nvim"
+      PAGER: "bat"
+      TZ: "America/Chicago"
+      VISUAL: "nvim"
+    expressions:
+      GIT_PROJECTS_DIR:
+        zsh: '"$HOME/git-repos"'
+        nu: '($nu.home-dir | path join "git-repos")'
+      USER_BINARY_DIR:
+        zsh: '"$HOME/.local/bin"'
+        nu: '($nu.home-dir | path join ".local" "bin")'
+      LESSHISTFILE:
+        zsh: '"$XDG_STATE_HOME/less/history"'
+        fish: '(if test -n "$XDG_STATE_HOME"; echo "$XDG_STATE_HOME/less/history"; else; echo "$HOME/.local/state/less/history"; end)'
+        nu: '(($env.XDG_STATE_HOME? | default ($nu.home-dir | path join ".local" "state")) | path join "less" "history")'
+      MANPAGER:
+        zsh: '"sh -c ''sed -u -e \"s/\\x1B\\[[0-9;]*m//g; s/.\\x08//g\" | bat --color=always -p -lman''"'
+  host:
+    expressions:
+      DOCKER_DATA_DIR:
+        zsh: '"${DOCKER_DATA_DIR:-/docker_data}"'
+        fish: '(if test -n "$DOCKER_DATA_DIR"; echo "$DOCKER_DATA_DIR"; else; echo "/docker_data"; end)'
+        nu: '(if (($env.DOCKER_DATA_DIR? | default "") == "") { "/docker_data" } else { $env.DOCKER_DATA_DIR })'
+  atuin:
+    expressions:
+      ATUIN_INSTALL_DIR:
+        zsh: '"$HOME/.local/bin"'
+        nu: '($nu.home-dir | path join ".local" "bin")'
+  ai_cmd:
+    literals:
+      AI_CMD_BACKEND: "claude"
+      AI_CMD_CLAUDE_CMD: "claude"
+      AI_CMD_KEYBINDING: "^[a"
+  claude:
+    expressions:
+      CLAUDE_CONFIG_DIR:
+        zsh: '"${XDG_DATA_HOME:-$HOME/.local/share}/claude"'
+        fish: '(if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME/claude"; else; echo "$HOME/.local/share/claude"; end)'
+        nu: '(($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "claude")'
+  codex:
+    expressions:
+      CODEX_HOME:
+        zsh: '"${XDG_DATA_HOME:-$HOME/.local/share}/codex"'
+        fish: '(if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME/codex"; else; echo "$HOME/.local/share/codex"; end)'
+        nu: '(($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "codex")'
+  docker:
+    literals:
+      COMPOSE_PARALLEL_LIMIT: "5"
+    expressions:
+      DOCKER_CONFIG:
+        zsh: '"${XDG_CONFIG_HOME:-$HOME/.config}/docker"'
+        fish: '(if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME/docker"; else; echo "$HOME/.config/docker"; end)'
+        nu: '(($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "docker")'
+  ctx7:
+    literals:
+      CTX7_TELEMETRY_DISABLED: "1"
+  emoji_fzf:
+    expressions:
+      EMOJI_FZF_CUSTOM_ALIASES:
+        zsh: '"${XDG_CONFIG_HOME:-$HOME/.config}/emoji-fzf/custom-emoji-aliases.json"'
+        fish: '(if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME/emoji-fzf/custom-emoji-aliases.json"; else; echo "$HOME/.config/emoji-fzf/custom-emoji-aliases.json"; end)'
+        nu: '(($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "emoji-fzf" "custom-emoji-aliases.json")'
+  git:
+    expressions:
+      GIT_CONFIG_GLOBAL:
+        zsh: '"${XDG_CONFIG_HOME:-$HOME/.config}/git/config"'
+        fish: '(if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME/git/config"; else; echo "$HOME/.config/git/config"; end)'
+        nu: '(($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "git" "config")'
+  github:
+    literals:
+      GH_COLOR_LABELS: "1"
+      GH_TELEMETRY: "false"
+  cli_colors:
+    literals:
+      CLICOLOR: "1"
+      GCC_COLORS: "error=01;38;2;243;139;168:warning=01;38;2;249;226;175:note=01;38;2;137;220;235:caret=01;38;2;137;180;250:locus=38;2;203;166;247:quote=38;2;166;227;161"
+      GREP_COLORS: "mt=01;38;2;137;180;250:ms=01;38;2;137;180;250:mc=01;38;2;137;180;250:sl=:cx=:fn=38;2;203;166;247:ln=38;2;166;227;161:bn=38;2;249;226;175:se=38;2;108;112;134"
+  glamour:
+    expressions:
+      GLAMOUR_STYLE:
+        zsh: '"${XDG_CONFIG_HOME:-$HOME/.config}/glamour/catppuccin-mocha.json"'
+        fish: '(if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME/glamour/catppuccin-mocha.json"; else; echo "$HOME/.config/glamour/catppuccin-mocha.json"; end)'
+        nu: '(($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "glamour" "catppuccin-mocha.json")'
+  gpg:
+    expressions:
+      GNUPGHOME:
+        zsh: '"${GNUPGHOME:-${XDG_CONFIG_HOME:-$HOME/.config}/gnupg}"'
+        fish: '(if test -n "$GNUPGHOME"; echo "$GNUPGHOME"; else if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME/gnupg"; else; echo "$HOME/.config/gnupg"; end)'
+        nu: '(if (($env.GNUPGHOME? | default "") != "") { $env.GNUPGHOME } else { (($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "gnupg") })'
+  jq:
+    literals:
+      JQ_COLORS: "0;90:0;31:0;32:0;33:0;36:0;35:0;35:1;34"
+  kubernetes:
+    literals:
+      KUBE_EDITOR: "nvim"
+  minio:
+    expressions:
+      MC_CONFIG_DIR:
+        zsh: '"${XDG_CONFIG_HOME:-$HOME/.config}/minio"'
+        fish: '(if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME/minio"; else; echo "$HOME/.config/minio"; end)'
+        nu: '(($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "minio")'
+  navi:
+    expressions:
+      NAVI_PATH:
+        zsh: '"${NAVI_PATH:-${XDG_CONFIG_HOME:-$HOME/.config}/navi/cheats:${XDG_DATA_HOME:-$HOME/.local/share}/navi/cheats}"'
+        fish: '(if test -n "$NAVI_PATH"; echo "$NAVI_PATH"; else; set -l config_home (if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME"; else; echo "$HOME/.config"; end); set -l data_home (if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME"; else; echo "$HOME/.local/share"; end); echo "$config_home/navi/cheats:$data_home/navi/cheats"; end)'
+        nu: '(if (($env.NAVI_PATH? | default "") != "") { $env.NAVI_PATH } else { ([ (($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "navi" "cheats") (($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "navi" "cheats") ] | str join (char esep)) })'
+  nodejs:
+    expressions:
+      NPM_CONFIG_CACHE:
+        zsh: '"${XDG_CACHE_HOME:-$HOME/.cache}/npm"'
+        fish: '(if test -n "$XDG_CACHE_HOME"; echo "$XDG_CACHE_HOME/npm"; else; echo "$HOME/.cache/npm"; end)'
+        nu: '(($env.XDG_CACHE_HOME? | default ($nu.home-dir | path join ".cache")) | path join "npm")'
+      NVM_DIR:
+        zsh: '"${NVM_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/nvm}"'
+        fish: '(if test -n "$NVM_DIR"; echo "$NVM_DIR"; else if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME/nvm"; else; echo "$HOME/.config/nvm"; end)'
+        nu: '(if (($env.NVM_DIR? | default "") != "") { $env.NVM_DIR } else { (($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "nvm") })'
+      PNPM_HOME:
+        zsh: '"${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"'
+        fish: '(if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME/pnpm"; else; echo "$HOME/.local/share/pnpm"; end)'
+        nu: '(($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "pnpm")'
+  password_store:
+    expressions:
+      PASSWORD_STORE_DIR:
+        zsh: '"${XDG_DATA_HOME:-$HOME/.local/share}/password-store"'
+        fish: '(if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME/password-store"; else; echo "$HOME/.local/share/password-store"; end)'
+        nu: '(($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "password-store")'
+  go:
+    expressions:
+      GOROOT:
+        zsh: '"${XDG_DATA_HOME:-$HOME/.local/share}/go"'
+        fish: '(if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME/go"; else; echo "$HOME/.local/share/go"; end)'
+        nu: '(($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "go")'
+      GOPATH:
+        zsh: '"${XDG_DATA_HOME:-$HOME/.local/share}/go-workspace"'
+        fish: '(if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME/go-workspace"; else; echo "$HOME/.local/share/go-workspace"; end)'
+        nu: '(($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "go-workspace")'
+  rust:
+    expressions:
+      CARGO_HOME:
+        zsh: '"${XDG_DATA_HOME:-$HOME/.local/share}/cargo"'
+        fish: '(if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME/cargo"; else; echo "$HOME/.local/share/cargo"; end)'
+        nu: '(($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "cargo")'
+      RUSTUP_HOME:
+        zsh: '"${XDG_DATA_HOME:-$HOME/.local/share}/rustup"'
+        fish: '(if test -n "$XDG_DATA_HOME"; echo "$XDG_DATA_HOME/rustup"; else; echo "$HOME/.local/share/rustup"; end)'
+        nu: '(($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share")) | path join "rustup")'
+  python:
+    literals:
+      VIRTUAL_ENV_DISABLE_PROMPT: "1"
+    expressions:
+      PATHEXT:
+        zsh: '"$PATHEXT;.PY;"'
+        nu: '(($env.PATHEXT? | default "") + ";.PY;")'
+  ripgrep:
+    expressions:
+      RIPGREP_CONFIG_PATH:
+        zsh: '"${XDG_CONFIG_HOME:-$HOME/.config}/ripgrep/ripgreprc"'
+        fish: '(if test -n "$XDG_CONFIG_HOME"; echo "$XDG_CONFIG_HOME/ripgrep/ripgreprc"; else; echo "$HOME/.config/ripgrep/ripgreprc"; end)'
+        nu: '(($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "ripgrep" "ripgreprc")'
+  uv:
+    literals:
+      UV_NO_MODIFY_PATH: "1"
+    expressions:
+      UV_TOOL_BIN_DIR:
+        zsh: '"$HOME/.local/bin"'
+        fish: '"$HOME/.local/bin"'
+        nu: '($nu.home-dir | path join ".local" "bin")'
+  zoxide:
+    literals:
+      _ZO_ECHO: "1"
+
+shell:
+  zsh:
+    parameters:
+      KEYTIMEOUT: "1"

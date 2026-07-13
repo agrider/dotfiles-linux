@@ -1,0 +1,2 @@
+-- Final Neovim startup customizations can be placed here when they do not fit a
+-- plugin spec. Keep durable plugin settings in lua/plugins whenever possible.

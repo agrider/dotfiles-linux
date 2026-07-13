@@ -1,0 +1,42 @@
+[styles.cpu]
+all_entry_colour = "#a6e3a1"
+avg_entry_colour = "#f38ba8"
+cpu_core_colours = ["#89b4fa", "#cba6f7", "#94e2d5", "#f9e2af", "#fab387", "#f38ba8", "#a6e3a1", "#74c7ec"]
+
+[styles.temp_graph]
+temp_graph_colour_styles = ["#89b4fa", "#cba6f7", "#94e2d5", "#f9e2af", "#fab387", "#f38ba8", "#a6e3a1", "#74c7ec"]
+
+[styles.memory]
+ram_colour = "#cba6f7"
+cache_colour = "#fab387"
+swap_colour = "#f9e2af"
+arc_colour = "#94e2d5"
+gpu_colours = ["#89b4fa", "#f38ba8", "#94e2d5", "#a6e3a1", "#74c7ec", "#fab387"]
+
+[styles.network]
+rx_colour = "#89b4fa"
+tx_colour = "#f9e2af"
+rx_total_colour = "#74c7ec"
+tx_total_colour = "#a6e3a1"
+
+[styles.battery]
+high_battery_colour = "#a6e3a1"
+medium_battery_colour = "#f9e2af"
+low_battery_colour = "#f38ba8"
+
+[styles.tables]
+headers = { colour = "#89b4fa", bold = true }
+
+[styles.graphs]
+graph_colour = "#6c7086"
+legend_text = { colour = "#bac2de" }
+
+[styles.widgets]
+border_colour = "#6c7086"
+selected_border_colour = "#89b4fa"
+widget_title = { colour = "#cdd6f4", bold = true }
+text = { colour = "#cdd6f4" }
+selected_text = { colour = "#11111b", bg_colour = "#89b4fa", bold = true }
+disabled_text = { colour = "#6c7086" }
+bg_colour = "#1e1e2e"
+thread_text = { colour = "#a6e3a1" }

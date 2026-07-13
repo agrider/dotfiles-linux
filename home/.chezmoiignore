@@ -1,0 +1,9 @@
+# Raw host-local or generated state; manage these through templates or encryption.
+dot_config/environment.d/xdg.conf
+dot_config/fontforge/plugin/plugin_config.ini
+dot_config/minio/config.json
+dot_config/ranger/colorschemes/__pycache__/
+dot_config/ranger/colorschemes/*.pyc
+
+# Source-only mutable app config that is exposed through managed symlinks.
+mutable/

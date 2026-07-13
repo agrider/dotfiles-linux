@@ -1,0 +1,78 @@
+#!/bin/sh
+set -u
+
+if [ -z "${HOME:-}" ]; then
+  printf '%s\n' "default-shell hook: HOME must be set" >&2
+  exit 1
+fi
+
+installer_lib="${XDG_CONFIG_HOME:-$HOME/.config}/functions/installers/_lib.sh"
+if [ ! -r "$installer_lib" ]; then
+  printf '%s\n' "default-shell hook: missing installer library: $installer_lib" >&2
+  exit 1
+fi
+
+. "$installer_lib"
+
+user="$(id -un 2>/dev/null)" || {
+  dotfiles_installer_log "could not determine the user for default-shell setup"
+  exit 1
+}
+
+zsh_path="$(command -v zsh 2>/dev/null)" || {
+  dotfiles_installer_log "default shell remains unchanged because zsh is unavailable"
+  exit 0
+}
+
+case "$zsh_path" in
+  /*) ;;
+  *)
+    dotfiles_installer_log "default shell remains unchanged because zsh did not resolve to an absolute path: $zsh_path"
+    exit 1
+    ;;
+esac
+
+current_shell=
+if command -v getent >/dev/null 2>&1; then
+  current_shell="$(getent passwd "$user" 2>/dev/null | awk -F: 'NR == 1 { print $7 }')"
+elif command -v dscl >/dev/null 2>&1; then
+  current_shell="$(dscl . -read "/Users/$user" UserShell 2>/dev/null | awk 'NR == 1 { print $2 }')"
+elif [ -r /etc/passwd ]; then
+  current_shell="$(awk -F: -v user="$user" '$1 == user { print $7; exit }' /etc/passwd)"
+fi
+current_shell="${current_shell:-${SHELL:-}}"
+
+if [ "${current_shell##*/}" = zsh ]; then
+  exit 0
+fi
+
+if [ -t 0 ] && [ -t 2 ] && command -v chsh >/dev/null 2>&1; then
+  if command chsh -s "$zsh_path"; then
+    dotfiles_installer_log "set the default shell for $user to $zsh_path"
+    exit 0
+  fi
+  dotfiles_installer_log "user-level chsh failed; trying the configured privileged path"
+fi
+
+if command -v usermod >/dev/null 2>&1; then
+  set -- usermod --shell "$zsh_path" "$user"
+elif command -v chsh >/dev/null 2>&1; then
+  set -- chsh -s "$zsh_path" "$user"
+else
+  dotfiles_installer_log "default shell remains unchanged because neither usermod nor chsh is available"
+  exit 1
+fi
+
+dotfiles_installer_run_privileged "$@"
+rc=$?
+if [ "$rc" -eq 0 ]; then
+  dotfiles_installer_log "set the default shell for $user to $zsh_path"
+  exit 0
+fi
+
+if [ "$rc" -eq 126 ] && dotfiles_installer_privilege_skips_unavailable; then
+  dotfiles_installer_log "default shell remains $current_shell because first-install privileges are unavailable"
+  exit 0
+fi
+
+exit "$rc"

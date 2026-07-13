@@ -1,0 +1,52 @@
+% dotfiles, chezmoi
+
+# Preview chezmoi changes from the managed source
+chezmoi --source <source> diff
+
+$ source: chezmoi source-path 2>/dev/null || if [ -d "$HOME/.local/share/chezmoi/home" ]; then printf '%s\n' "$HOME/.local/share/chezmoi/home"; else printf '%s\n' "$HOME/.local/share/chezmoi"; fi
+
+% dotfiles, chezmoi
+
+# Apply chezmoi changes from the managed source
+chezmoi --source <source> apply
+
+$ source: chezmoi source-path 2>/dev/null || if [ -d "$HOME/.local/share/chezmoi/home" ]; then printf '%s\n' "$HOME/.local/share/chezmoi/home"; else printf '%s\n' "$HOME/.local/share/chezmoi"; fi
+
+% dotfiles, install
+
+# Check all managed tool installers
+DOTFILES_INSTALL_TOOL_ARGS="--check" chezmoi --source <source> apply
+
+$ source: chezmoi source-path 2>/dev/null || if [ -d "$HOME/.local/share/chezmoi/home" ]; then printf '%s\n' "$HOME/.local/share/chezmoi/home"; else printf '%s\n' "$HOME/.local/share/chezmoi"; fi
+
+% dotfiles, install
+
+# Dry-run a managed tool install
+DOTFILES_INSTALL_TOOL_ARGS="--dry-run <tool>" chezmoi --source <source> apply
+
+$ source: chezmoi source-path 2>/dev/null || if [ -d "$HOME/.local/share/chezmoi/home" ]; then printf '%s\n' "$HOME/.local/share/chezmoi/home"; else printf '%s\n' "$HOME/.local/share/chezmoi"; fi
+$ tool: awk '/^[[:space:]]*- name: / { print $3 }' "<source>/dot_config/dotfiles/install-tools.yaml"
+
+% dotfiles, install
+
+# Install or update one managed tool
+DOTFILES_INSTALL_TOOL_ARGS="<tool>" chezmoi --source <source> apply
+
+$ source: chezmoi source-path 2>/dev/null || if [ -d "$HOME/.local/share/chezmoi/home" ]; then printf '%s\n' "$HOME/.local/share/chezmoi/home"; else printf '%s\n' "$HOME/.local/share/chezmoi"; fi
+$ tool: awk '/^[[:space:]]*- name: / { print $3 }' "<source>/dot_config/dotfiles/install-tools.yaml"
+
+% dotfiles, test, wsl
+
+# Rebuild the WSL test user
+bash "<repo_root>/tools/wsl/setup-test-user.sh" <mode>
+
+$ repo_root: git rev-parse --show-toplevel 2>/dev/null || pwd
+$ mode: printf '%s\n' '--skip-install-tools' '--no-shell'
+
+% dotfiles, logs
+
+# Tail the newest local smoke-test log
+tail -f <log_file>
+
+$ log_file: find <repo_root>/logs -type f -printf '%T@ %p\n' 2>/dev/null | sort -nr | awk 'NR <= 25 { sub(/^[^ ]+ /, ""); print }'
+$ repo_root: git rev-parse --show-toplevel 2>/dev/null || pwd

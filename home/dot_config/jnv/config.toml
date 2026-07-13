@@ -1,0 +1,76 @@
+# Catppuccin Mocha with blue accent.
+no_hint = false
+
+[editor.on_focus]
+edit_mode = "Insert"
+word_break_chars = [".", "|", "(", ")", "[", "]"]
+prefix = ">> "
+prefix_style = "fg=#89b4fa"
+active_char_style = "bg=#45475a"
+inactive_char_style = ""
+
+[editor.on_defocus]
+prefix = "> "
+prefix_style = "fg=#89b4fa,attr=dim"
+active_char_style = "attr=dim"
+inactive_char_style = "attr=dim"
+
+[json.stream]
+indent = 2
+curly_brackets_style = "fg=#89b4fa,attr=bold"
+square_brackets_style = "fg=#89b4fa,attr=bold"
+key_style = "fg=#94e2d5"
+string_value_style = "fg=#a6e3a1"
+number_value_style = "fg=#fab387"
+boolean_value_style = "fg=#cba6f7"
+null_value_style = "fg=#6c7086"
+active_item_attribute = "bold"
+inactive_item_attribute = "dim"
+overflow_mode = "Wrap"
+
+[completion]
+search_result_chunk_size = 100
+search_load_chunk_size = 50000
+
+[completion.listbox]
+lines = 3
+cursor = "> "
+active_item_style = "fg=#cdd6f4,bg=#313244,attr=bold"
+inactive_item_style = "fg=#6c7086"
+
+[keybinds]
+exit = ["Ctrl+C"]
+copy_query = ["Ctrl+Q"]
+copy_result = ["Ctrl+O"]
+switch_mode = ["Shift+Down", "Shift+Up"]
+
+[keybinds.on_editor]
+backward = ["Left"]
+forward = ["Right"]
+move_to_head = ["Ctrl+A"]
+move_to_tail = ["Ctrl+E"]
+move_to_previous_nearest = ["Alt+B"]
+move_to_next_nearest = ["Alt+F"]
+erase = ["Backspace"]
+erase_all = ["Ctrl+U"]
+erase_to_previous_nearest = ["Ctrl+W"]
+erase_to_next_nearest = ["Alt+D"]
+completion = ["Tab"]
+
+[keybinds.on_editor.on_completion]
+up = ["Up"]
+down = ["Down", "Tab"]
+
+[keybinds.on_json_viewer]
+up = ["Up", "Ctrl+K", "ScrollUp"]
+down = ["Down", "Ctrl+J", "ScrollDown"]
+move_to_head = ["Ctrl+L"]
+move_to_tail = ["Ctrl+H"]
+toggle = ["Enter"]
+expand = ["Ctrl+P"]
+collapse = ["Ctrl+N"]
+
+[reactivity_control]
+query_debounce_duration = "600ms"
+resize_debounce_duration = "200ms"
+spin_duration = "300ms"

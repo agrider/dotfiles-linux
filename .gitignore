@@ -1,0 +1,22 @@
+/logs/
+
+# Publication-only private reports and common credential material
+/PRIVATE_RECONSTITUTION_REPORT.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Host-local application state that must never become source state
+/home/dot_config/git/credentials
+/home/dot_config/git/safedirs
+/home/dot_config/docker/config.json
+/home/dot_config/minio/config.json
+/home/dot_config/rclone/rclone.conf
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]

@@ -1,0 +1,68 @@
+% search, ripgrep
+
+# Search text with ripgrep
+rg <query> <path>
+
+$ path: printf '%s\n' . "$(git rev-parse --show-toplevel 2>/dev/null)"
+
+% search, ripgrep
+
+# Search hidden files, excluding .git
+rg --hidden --glob '!.git/*' <query> <path>
+
+$ path: printf '%s\n' . "$(git rev-parse --show-toplevel 2>/dev/null)"
+
+% search, fd
+
+# Find files by name
+fd --type file --hidden --exclude .git --exclude node_modules <pattern> <path>
+
+$ path: printf '%s\n' .
+
+% search, fd
+
+# Find directories by name
+fd --type directory --hidden --exclude .git --exclude node_modules <pattern> <path>
+
+$ path: printf '%s\n' .
+
+% search, fzf
+
+# Pick a file and print the path
+fzf-find --files --print --root <path>
+
+$ path: printf '%s\n' .
+
+% search, fzf
+
+# Pick a chezmoi source file for editing
+fzf-find --chezmoi --edit
+
+% search, pager
+
+# Page a file with bat
+bat <path>
+
+$ path: find . -type f -not -path './.git/*' -not -path './node_modules/*' | sed 's#^\./##'
+
+% json, jq
+
+# Pretty-print JSON
+jq . <file>
+
+$ file: find . -type f \( -name '*.json' -o -name '*.jsonl' \) -not -path './.git/*' -not -path './node_modules/*' | sed 's#^\./##'
+
+% yaml, yq
+
+# Read a YAML path
+yq <expression> <file>
+
+$ expression: printf '%s\n' '.' '.[]' '.metadata.name'
+$ file: find . -type f \( -name '*.yml' -o -name '*.yaml' \) -not -path './.git/*' -not -path './node_modules/*' | sed 's#^\./##'
+
+% data, tabiew
+
+# View tabular data with tabiew
+tw <file>
+
+$ file: find . -type f \( -name '*.csv' -o -name '*.tsv' -o -name '*.parquet' -o -name '*.json' \) -not -path './.git/*' -not -path './node_modules/*' | sed 's#^\./##'

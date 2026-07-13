@@ -1,0 +1,27 @@
+#compdef fzf-find fzf-files fzf-dirs fzf-paths fzf-chezmoi fzf-pass fzf-emoji fzf-packages emoji-picker
+
+_fzf-find() {
+  _arguments -s -S \
+    '(-h --help)'{-h,--help}'[show help]' \
+    '(--files --dirs --all --chezmoi --pass --emoji --packages)--files[select regular files]' \
+    '(--files --dirs --all --chezmoi --pass --emoji --packages)--dirs[select directories]' \
+    '(--files --dirs --all --chezmoi --pass --emoji --packages)--all[select files and directories]' \
+    '(--files --dirs --all --chezmoi --pass --emoji --packages)--chezmoi[select files from the chezmoi source directory]' \
+    '(--files --dirs --all --chezmoi --pass --emoji --packages)--pass[select password-store entries]' \
+    '(--files --dirs --all --chezmoi --pass --emoji --packages)--emoji[select emoji through emoji-fzf]' \
+    '(--files --dirs --all --chezmoi --pass --emoji --packages)--packages[select managed system packages]' \
+    '(--print --edit --page --copy --install --dry-run)--print[print selected entries]' \
+    '(--print --edit --page --copy --install --dry-run)--edit[open selected files or pass entries in the editor]' \
+    '(--print --edit --page --copy --install --dry-run)--page[open selected files or pass entries in the pager]' \
+    '(--print --edit --page --copy --install --dry-run)--copy[copy selected paths, pass secrets, or emoji to the clipboard]' \
+    '(--print --edit --page --copy --install --dry-run)--install[install selected system packages]' \
+    '(--print --edit --page --copy --install --dry-run)--dry-run[show package install actions without installing]' \
+    '--list[print candidates without opening fzf]' \
+    '--root[set the source root directory]:directory:_files -/' \
+    '--query[set the initial fzf query]:query:' \
+    '--multi[allow multiple selections]' \
+    '--absolute[print or copy absolute paths for filesystem sources]' \
+    '--describe[print preview details for an item]:item:'
+}
+
+_fzf-find "$@"

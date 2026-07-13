@@ -1,0 +1,7 @@
+style: "~/.config/glamour/catppuccin-mocha.json"
+mouse: true
+pager: false
+width: 0
+all: false
+showLineNumbers: false
+preserveNewLines: false

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -u
+
+if [ -z "${HOME:-}" ]; then
+  printf '%s\n' 'wslview: HOME is required to locate the managed implementation' >&2
+  exit 1
+fi
+
+target="$HOME/.local/libexec/scripts/wslview.sh"
+if [ ! -x "$target" ]; then
+  printf '%s\n' "wslview: implementation is not executable: $target" >&2
+  exit 1
+fi
+
+DOTFILES_WSLVIEW_PROGRAM=wslview exec "$target" "$@"

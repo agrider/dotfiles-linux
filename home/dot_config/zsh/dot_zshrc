@@ -1,0 +1,25 @@
+[[ -o interactive ]] || return
+
+typeset -gU path fpath
+
+for file in \
+  "$ZDOTDIR/init/platform.zsh" \
+  "$ZDOTDIR/init/env.zsh" \
+  "$ZDOTDIR/init/gpg-agent.zsh" \
+  "$ZDOTDIR/init/options.zsh" \
+  "$ZDOTDIR/init/history.zsh" \
+  "$ZDOTDIR/init/bootstrap.zsh" \
+  "$ZDOTDIR/init/cache.zsh" \
+  "$ZDOTDIR/init/zinit-helpers.zsh" \
+  "$ZDOTDIR/init/completion.zsh" \
+  "$ZDOTDIR/init/user-modules.zsh" \
+  "$ZDOTDIR/init/tools.zsh" \
+  "$ZDOTDIR/init/plugins.zsh" \
+  "$ZDOTDIR/init/keybinds.zsh" \
+  "$ZDOTDIR/init/prompt.zsh" \
+  "$ZDOTDIR/init/multiplexer.zsh" \
+  "$ZDOTDIR/init/finalize.zsh"
+do
+  [[ -r "$file" ]] && source "$file"
+done
+unset file

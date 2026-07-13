@@ -1,0 +1,4 @@
+--group-directories-first
+--show-itemcount
+--color dark
+--disable-delete

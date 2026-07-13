@@ -1,0 +1,79 @@
+#!/bin/sh
+set -u
+
+# Installer source fingerprint. This comment makes the run_onchange hook rerun
+# when installer modules or libraries are added, removed, or changed.
+{{ $sourceDir := .chezmoi.sourceDir -}}
+{{ range $path := glob (joinPath $sourceDir "dot_config/functions/installers/*.sh") -}}
+# {{ trimPrefix (printf "%s/" $sourceDir) $path }} {{ include $path | sha256sum }}
+{{ end -}}
+{{ range $path := glob (joinPath $sourceDir ".chezmoiexternal.yaml.tmpl") -}}
+# {{ trimPrefix (printf "%s/" $sourceDir) $path }} {{ include $path | sha256sum }}
+{{ end -}}
+{{ range $path := glob (joinPath $sourceDir "dot_config/dotfiles/install-tools.yaml") -}}
+# {{ trimPrefix (printf "%s/" $sourceDir) $path }} {{ include $path | sha256sum }}
+{{ end -}}
+{{ range $pattern := list "dot_config/nvim/*.*" "dot_config/nvim/lua/*.lua" "dot_config/nvim/lua/plugins/*.lua" -}}
+{{ range $path := glob (joinPath $sourceDir $pattern) -}}
+# {{ trimPrefix (printf "%s/" $sourceDir) $path }} {{ include $path | sha256sum }}
+{{ end -}}
+{{ end -}}
+{{ range $path := glob (joinPath $sourceDir "dot_config/nushell/*.nu") -}}
+# {{ trimPrefix (printf "%s/" $sourceDir) $path }} {{ include $path | sha256sum }}
+{{ end -}}
+{{ range $path := glob (joinPath $sourceDir "dot_config/nushell/init/*.nu") -}}
+# {{ trimPrefix (printf "%s/" $sourceDir) $path }} {{ include $path | sha256sum }}
+{{ end -}}
+{{ range $path := glob (joinPath $sourceDir "dot_local/libexec/scripts/executable_warm-nushell-cache.sh") -}}
+# {{ trimPrefix (printf "%s/" $sourceDir) $path }} {{ include $path | sha256sum }}
+{{ end -}}
+{{ range $path := glob (joinPath $sourceDir "dot_local/libexec/scripts/executable_warm-shell-cache.sh") -}}
+# {{ trimPrefix (printf "%s/" $sourceDir) $path }} {{ include $path | sha256sum }}
+{{ end -}}
+
+if [ "${DOTFILES_INSTALL_TOOLS:-1}" = "0" ]; then
+  exit 0
+fi
+
+if [ -z "${HOME:-}" ]; then
+  printf '%s\n' "install-tools hook: HOME must be set" >&2
+  exit 1
+fi
+
+installers="${XDG_CONFIG_HOME:-$HOME/.config}/functions/installers/_installers.sh"
+if [ ! -r "$installers" ]; then
+  printf '%s\n' "install-tools hook: missing installer registry: $installers" >&2
+  exit 1
+fi
+
+. "$installers"
+_dotfiles_installers_refresh_registry || {
+  printf '%s\n' "install-tools hook: could not refresh installer registry" >&2
+  exit 1
+}
+
+# DOTFILES_INSTALL_TOOL_ARGS is intentionally word-split so callers can pass
+# simple option strings such as "--default --dry-run" or "fzf bat yq".
+# shellcheck disable=SC2086
+install_rc=0
+_dotfiles_install_tools_main ${DOTFILES_INSTALL_TOOL_ARGS:-} || install_rc=$?
+
+warm_shell_cache=1
+case " ${DOTFILES_INSTALL_TOOL_ARGS:-} " in
+  *" --check "*|*" --list "*|*" --dry-run "*|*" -h "*|*" --help "*)
+    warm_shell_cache=0
+    ;;
+esac
+
+warm_rc=0
+if [ "$warm_shell_cache" -eq 1 ]; then
+  shell_cache_warmer="$HOME/.local/libexec/scripts/warm-shell-cache.sh"
+  if [ -x "$shell_cache_warmer" ]; then
+    "$shell_cache_warmer" || warm_rc=$?
+  fi
+fi
+
+if [ "$install_rc" -ne 0 ]; then
+  exit "$install_rc"
+fi
+exit "$warm_rc"

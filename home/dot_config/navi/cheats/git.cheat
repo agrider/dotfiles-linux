@@ -1,0 +1,79 @@
+% git
+
+# Show concise repository status
+git status -sb
+
+% git
+
+# Show unstaged diff
+git diff -- <path>
+
+$ path: git diff --name-only
+
+% git
+
+# Show staged diff
+git diff --cached -- <path>
+
+$ path: git diff --cached --name-only
+
+% git
+
+# Stage selected hunks interactively
+git add --patch <path>
+
+$ path: git status --short | awk '{ print $NF }'
+
+% git
+
+# Switch to a local branch
+git switch <branch>
+
+$ branch: git branch --format='%(refname:short)'
+
+% git
+
+# Create and switch to a new branch
+git switch -c <branch_name>
+
+% git
+
+# Rebase the current branch onto another branch
+git rebase <base_branch>
+
+$ base_branch: git branch --format='%(refname:short)'
+
+% git
+
+# Continue an in-progress rebase
+git rebase --continue
+
+% git
+
+# Abort an in-progress rebase
+git rebase --abort
+
+% git
+
+# Show graph log for all refs
+git log --oneline --decorate --graph --all
+
+% git, github
+
+# View GitHub repository details
+gh repo view
+
+% git, github
+
+# List open pull requests
+gh pr list
+
+% git, tui
+
+# Open lazygit
+lazygit
+
+% git, ai
+
+# Draft a commit message with fuckmit without changing Git state
+fuckmit --dry-run --interactive

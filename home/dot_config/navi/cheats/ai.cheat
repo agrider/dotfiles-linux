@@ -1,0 +1,43 @@
+% ai, claude
+
+# Start Claude Code
+claude
+
+% ai, codex
+
+# Start Codex CLI
+codex
+
+% ai, opencode
+
+# Start OpenCode
+opencode
+
+% ai, copilot
+
+# Start GitHub Copilot CLI
+copilot
+
+% ai, antigravity
+
+# Start Antigravity CLI
+agy
+
+% ai, ollama
+
+# List local Ollama models
+ollama list
+
+% ai, ollama
+
+# Run an Ollama model
+ollama run <model>
+
+$ model: ollama list 2>/dev/null | awk 'NR > 1 { print $1 }'
+
+% ai, llmfit
+
+# Run llmfit against the configured Ollama endpoint
+llmfit <path>
+
+$ path: printf '%s\n' .

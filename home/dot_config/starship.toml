@@ -1,0 +1,369 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+format = """
+[](flamingo)\
+$os\
+$username\
+$hostname\
+[](bg:red fg:flamingo)\
+$directory\
+[](fg:red bg:peach)\
+$git_branch\
+$git_commit\
+$git_status\
+$git_state\
+[](fg:peach bg:teal)\
+$c\
+$cmake\
+$dotnet\
+$elixir\
+$elm\
+$golang\
+$gradle\
+$haskell\
+$helm\
+$java\
+$julia\
+$kotlin\
+$lua\
+$nodejs\
+$nim\
+$opa\
+$php\
+$python\
+$ruby\
+$rust\
+$scala\
+[](fg:teal bg:sapphire)\
+$aws\
+$azure\
+$docker_context\
+$kubernetes\
+[](fg:sapphire bg:blue)\
+$time\
+$jobs\
+$status\
+[ ](fg:blue)\n\
+[ ](flamingo)
+"""
+
+# Set palette
+palette = "catppuccin_mocha"
+# Disable the blank line at the start of the prompt
+add_newline = true
+
+# Set continuation prompt ($PS2)
+continuation_prompt = '[ ](flamingo)'
+
+## Username Section
+[username]
+show_always = true
+style_user = "bg:flamingo fg:base"
+style_root = "bg:flamingo fg:base"
+format = '[$user]($style)'
+disabled = false
+
+[hostname]
+ssh_symbol = ''
+ssh_only = true
+style = "bg:flamingo fg:base"
+format = '[$ssh_symbol$hostname]($style)'
+
+[os]
+style = "bg:flamingo fg:base"
+disabled = true
+
+## Directory Section
+[directory]
+style = "bg:red fg:base"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+# Here is how you can shorten some long paths by text replacement
+# similar to mapped_locations in Oh My Posh:
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+"Desktop" = ""
+"dev/workspaces" = ""
+# Keep in mind that the order matters. For example:
+# "Important Documents" = " 󰈙 "
+# will not be replaced, because "Documents" was already substituted before.
+# So either put "Important Documents" before "Documents" or use the substituted version:
+# "Important 󰈙 " = " 󰈙 "
+
+## Git Context Section
+[git_branch]
+symbol = " "
+style = "bg:peach fg:base"
+format = '[$symbol$branch(:$remote_branch)(@$remote_name) ]($style)'
+
+[git_commit]
+style = "bg:peach fg:base"
+tag_disabled = false
+format = '[\($hash$tag\) ]($style)'
+
+[git_state]
+style = "bg:peach fg:base"
+
+[git_status]
+style = "bg:peach fg:base"
+format = '[$all_status$ahead_behind ]($style)'
+
+## Local Context Section
+[c]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[cmake]
+symbol = "△ "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[dotnet]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version)(🎯 $tfm )]($style)'
+
+[elixir]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[elm]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[gcloud]
+symbol = " "
+style = "bg:sapphire fg:base"
+format = '[$symbol$account(@$domain)(\($region\))]($style) '
+
+[golang]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[gradle]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[haskell]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[helm]
+symbol = "󰻈 "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[julia]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[kotlin]
+symbol = '󱈙 '
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[lua]
+symbol = '󰢱 '
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[nim]
+symbol = "󰆥 "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[opa]
+symbol = "󱆄 "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[php]
+symbol = "󰌟 "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[python]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[ruby]
+symbol = "󰴭 "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[rust]
+symbol = ""
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[scala]
+symbol = " "
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+[vagrant]
+style = "bg:teal fg:base"
+format = '[ $symbol ($version) ]($style)'
+
+## Remote Context Section
+[aws]
+symbol = "󰸏 "
+style = "bg:sapphire fg:base"
+format = '[$symbol($profile )(\($region\) )(\[$duration\] )]($style)'
+
+[azure]
+symbol = " "
+style = "bg:sapphire fg:base"
+format = '[$symbol($subscription)]($style)'
+
+[docker_context]
+symbol = " "
+style = "bg:sapphire fg:base"
+format = '[$symbol $context ]($style) $path '
+
+[kubernetes]
+symbol = '󱃾 '
+style = "bg:sapphire fg:base"
+format = '[$symbol($user on )($cluster in )$context \($namespace\)]($style)'
+disabled = false
+
+[terraform]
+symbol = "󱁢 "
+style = "bg:sapphire fg:base"
+format = '[$symbol ($version )($workspace )]($style)'
+
+## Time and Commands Section
+[time]
+disabled = false
+time_format = "%R"             # Hour:Minute Format
+style = "bg:blue fg:base"
+format = '[  $time ]($style)'
+
+[jobs]
+symbol = "󰖵"
+style = "bg:blue fg:base"
+format = '[$symbol $number]($style)'
+
+[status]
+symbol = '❌'
+not_executable_symbol = '🚫'
+not_found_symbol = '🔍'
+sigint_symbol = '🧱'
+signal_symbol = '⚡'
+success_symbol = ''
+style = "bg:blue fg:base"
+format = '[$symbol:$status]($style)'
+pipestatus_format = '[$pipestatus]($style)'
+pipestatus_segment_format = '[$status]($style)'
+pipestatus_separator = '[|]($style)'
+pipestatus = true
+map_symbol = true
+recognize_signal_code = true
+disabled = false
+
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"
+
+[palettes.catppuccin_macchiato]
+rosewater = "#f4dbd6"
+flamingo = "#f0c6c6"
+pink = "#f5bde6"
+mauve = "#c6a0f6"
+red = "#ed8796"
+maroon = "#ee99a0"
+peach = "#f5a97f"
+yellow = "#eed49f"
+green = "#a6da95"
+teal = "#8bd5ca"
+sky = "#91d7e3"
+sapphire = "#7dc4e4"
+blue = "#8aadf4"
+lavender = "#b7bdf8"
+text = "#cad3f5"
+subtext1 = "#b8c0e0"
+subtext0 = "#a5adcb"
+overlay2 = "#939ab7"
+overlay1 = "#8087a2"
+overlay0 = "#6e738d"
+surface2 = "#5b6078"
+surface1 = "#494d64"
+surface0 = "#363a4f"
+base = "#24273a"
+mantle = "#1e2030"
+crust = "#181926"
+
+[palettes.catppuccin_frappe]
+rosewater = "#f2d5cf"
+flamingo = "#eebebe"
+pink = "#f4b8e4"
+mauve = "#ca9ee6"
+red = "#e78284"
+maroon = "#ea999c"
+peach = "#ef9f76"
+yellow = "#e5c890"
+green = "#a6d189"
+teal = "#81c8be"
+sky = "#99d1db"
+sapphire = "#85c1dc"
+blue = "#8caaee"
+lavender = "#babbf1"
+text = "#c6d0f5"
+subtext1 = "#b5bfe2"
+subtext0 = "#a5adce"
+overlay2 = "#949cbb"
+overlay1 = "#838ba7"
+overlay0 = "#737994"
+surface2 = "#626880"
+surface1 = "#51576d"
+surface0 = "#414559"
+base = "#303446"
+mantle = "#292c3c"
+crust = "#232634"

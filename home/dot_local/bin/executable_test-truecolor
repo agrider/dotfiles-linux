@@ -1,0 +1,14 @@
+#!/bin/sh
+
+if [ -z "${HOME:-}" ]; then
+  printf '%s\n' 'test-truecolor: HOME is required to locate the managed implementation' >&2
+  exit 1
+fi
+
+target="$HOME/.local/libexec/scripts/test-truecolor.sh"
+if [ ! -x "$target" ]; then
+  printf '%s\n' "test-truecolor: implementation is not executable: $target" >&2
+  exit 1
+fi
+
+exec "$target" "$@"

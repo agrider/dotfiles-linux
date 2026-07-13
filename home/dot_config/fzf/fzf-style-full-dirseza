@@ -1,0 +1,1 @@
+--style full --preview 'eza -halo --no-permissions --no-time --total-size --icons=always --group-directories-first --color=always {}'

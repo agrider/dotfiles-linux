@@ -1,0 +1,11 @@
+--smart-case
+--colors=path:fg:0x89,0xb4,0xfa
+--colors=path:style:bold
+--colors=line:fg:0xf9,0xe2,0xaf
+--colors=column:fg:0xf9,0xe2,0xaf
+--colors=match:fg:0xf3,0x8b,0xa8
+--colors=match:style:bold
+--type-add=nu:*.nu
+--type-add=jq:*.jq
+--type-add=chezmoi:*.tmpl
+--type-add=shellscript:*.{sh,bash,zsh,fish}

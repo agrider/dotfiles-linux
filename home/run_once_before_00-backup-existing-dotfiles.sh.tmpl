@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+backup_helper={{ joinPath .chezmoi.workingTree "tools/backup-existing-dotfiles.sh" | quote }}
+working_tree={{ .chezmoi.workingTree | quote }}
+
+if [ ! -x "$backup_helper" ]; then
+  printf '%s\n' "dotfiles backup hook: missing helper: $backup_helper" >&2
+  exit 1
+fi
+
+exec "$backup_helper" "$working_tree"

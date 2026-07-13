@@ -1,0 +1,372 @@
+aliases:
+  bat:
+    bathelp:
+      command: "bat --plain --language=help"
+  bottom:
+    bottom:
+      command: "btm"
+      reminder: false
+  builtins:
+    sudo:
+      command: false
+      zsh: "nocorrect sudo "
+    mkdir:
+      command: "mkdir -p"
+      nu: false
+      reminder: false
+    jobs:
+      command: "jobs -l"
+      fish: false
+      nu: false
+    which:
+      command: "type -a"
+      fish: false
+      nu: false
+    "..":
+      command: "cd .."
+      nu: false
+      reminder: false
+    "...":
+      command: "cd ../.."
+      nu: false
+      reminder: false
+    "....":
+      command: "cd ../../.."
+      nu: false
+      reminder: false
+    ".....":
+      command: "cd ../../../.."
+      nu: false
+      reminder: false
+    path:
+      command: 'echo -e ${PATH//:/\\n}'
+      fish: false
+      nu: false
+  clipboard:
+    clipcopy:
+      command: "dotfiles-clipboard copy"
+      reminder: false
+    clippaste:
+      command: "dotfiles-clipboard paste"
+      reminder: false
+    clipstatus:
+      command: "dotfiles-clipboard status"
+      reminder: false
+  curlie:
+    http:
+      command: "curlie"
+      nu: false
+    https:
+      command: "curlie --proto-default https"
+  emoji:
+    emoj:
+      command: "emoji-picker"
+    emojc:
+      command: "emoji-picker --copy"
+  ranger:
+    rz:
+      command: "ranger-zoxide"
+  docker:
+    di:
+      command: "docker image ls"
+    drmi:
+      command: "docker image rm"
+    dbu:
+      command: "docker build"
+    dhi:
+      command: "docker history"
+    dps:
+      command: "docker ps"
+    drit:
+      command: "docker run --interactive --tty"
+    deit:
+      command: "docker exec --interactive --tty"
+    dlog:
+      command: "docker logs"
+    drm:
+      command: "docker container rm"
+    dvls:
+      command: "docker volume ls"
+  git:
+    g:
+      command: "git"
+      reminder: false
+    ga:
+      command: "git add"
+    gaa:
+      command: "git add --all"
+    gapa:
+      command: "git add --patch"
+    gau:
+      command: "git add --update"
+    gap:
+      command: "git apply"
+    gapt:
+      command: "git apply --3way"
+    gb:
+      command: "git branch"
+    gba:
+      command: "git branch -a"
+    gbd:
+      command: "git branch -d"
+    gbD:
+      command: "git branch -D"
+    gbl:
+      command: "git blame -b -w"
+    gbnm:
+      command: "git branch --no-merged"
+    gbr:
+      command: "git branch --remote"
+    gc:
+      command: "git commit -v"
+    gca:
+      command: "git commit -v -a"
+    gcam:
+      command: "git commit -a -m"
+    gcmsg:
+      command: "git commit -m"
+    gco:
+      command: "git checkout"
+    gcp:
+      command: "git cherry-pick"
+    gcpa:
+      command: "git cherry-pick --abort"
+    gcpc:
+      command: "git cherry-pick --continue"
+    gd:
+      command: "git diff"
+    gdca:
+      command: "git diff --cached"
+    gdcw:
+      command: "git diff --cached --word-diff"
+    gds:
+      command: "git diff --staged"
+    gdw:
+      command: "git diff --word-diff"
+    gf:
+      command: "git fetch"
+    gfo:
+      command: "git fetch origin"
+    gl:
+      command: "git pull"
+    glo:
+      command: "git log --oneline --decorate"
+    glog:
+      command: "git log --oneline --decorate --graph"
+    gloga:
+      command: "git log --oneline --decorate --graph --all"
+    gm:
+      command: "git merge"
+    gma:
+      command: "git merge --abort"
+    gp:
+      command: "git push"
+    gpd:
+      command: "git push --dry-run"
+    gr:
+      command: "git remote"
+    gra:
+      command: "git remote add"
+    grb:
+      command: "git rebase"
+    grba:
+      command: "git rebase --abort"
+    grbc:
+      command: "git rebase --continue"
+    grbi:
+      command: "git rebase -i"
+    grbs:
+      command: "git rebase --skip"
+    grv:
+      command: "git remote -v"
+    gsb:
+      command: "git status -sb"
+    gsh:
+      command: "git show"
+    gss:
+      command: "git status -s"
+    gst:
+      command: "git status"
+    gstl:
+      command: "git stash list"
+    gstp:
+      command: "git stash pop"
+    gsts:
+      command: "git stash show --text"
+    gsu:
+      command: "git submodule update"
+    gsw:
+      command: "git switch"
+    gswc:
+      command: "git switch -c"
+    gup:
+      command: "git pull --rebase"
+    gupa:
+      command: "git pull --rebase --autostash"
+  editors:
+    vim:
+      command: "nvim"
+      reminder: false
+  eza:
+    ls:
+      command: 'eza -agl --time-style "+%Y-%m-%d %H:%M" --icons=always --group-directories-first'
+      nu: false
+      reminder: false
+    l:
+      command: "eza --long --icons=always --group-directories-first"
+    la:
+      command: "eza --all --group-directories-first --icons=always"
+    lss:
+      command: "eza -ag --group-directories-first --icons=always"
+    lS:
+      command: "eza --oneline --icons=always --group-directories-first"
+    lx:
+      command: "ls -s=extension"
+      nu: 'eza -agl --time-style "+%Y-%m-%d %H:%M" --icons=always --group-directories-first -s=extension'
+    lk:
+      command: "ls -s=size"
+      nu: 'eza -agl --time-style "+%Y-%m-%d %H:%M" --icons=always --group-directories-first -s=size'
+    lt:
+      command: "ls -s=created"
+      nu: 'eza -agl --time-style "+%Y-%m-%d %H:%M" --icons=always --group-directories-first -s=created'
+    lc:
+      command: "ls -s=changed"
+      nu: 'eza -agl --time-style "+%Y-%m-%d %H:%M" --icons=always --group-directories-first -s=changed'
+    lu:
+      command: "ls -s=accessed"
+      nu: 'eza -agl --time-style "+%Y-%m-%d %H:%M" --icons=always --group-directories-first -s=accessed'
+    ll:
+      command: 'eza -algh --time-style "+%Y-%m-%d %H:%M" --git --git-repos --total-size --icons=always --group-directories-first'
+    llm:
+      command: 'eza -algh --time-style "+%Y-%m-%d %H:%M" --git --git-repos --total-size --icons=always --group-directories-first --sort=modified'
+    lr:
+      command: "ll -R"
+      nu: 'eza -algh --time-style "+%Y-%m-%d %H:%M" --git --git-repos --total-size --icons=always --group-directories-first -R'
+    lT:
+      command: "eza --tree --long --icons=always --group-directories-first"
+    lg:
+      command: "eza --grid --color=always --icons=always --group-directories-first"
+    lC:
+      command: "eza --color-scale=size --long --icons=always --group-directories-first"
+    li:
+      command: "eza --icons=always --grid --group-directories-first"
+    lh:
+      command: "eza --hyperlink --all --icons=always --group-directories-first"
+    lX:
+      command: "eza --across --icons=always --group-directories-first"
+    ldepth:
+      command: "eza --tree --level=2 --icons=always --group-directories-first"
+    lignore:
+      command: "eza --git-ignore --icons=always --group-directories-first"
+    lcontext:
+      command: "eza --long --context --icons=always --group-directories-first"
+  fd:
+    fd_all:
+      command: "fd --hidden --list-details"
+    fd_files:
+      command: "fd --hidden --list-details --type file"
+    fd_dirs:
+      command: "fd --hidden --list-details --type directory"
+    fd_visible:
+      command: "fd --list-details"
+    fd_by_owner:
+      command: "fd --hidden --list-details --owner"
+    fd_by_ext:
+      command: "fd --hidden --list-details --extension"
+    fd_details:
+      command: "fd --list-details"
+    fd_ext:
+      command: "fd --extension"
+    fd_name:
+      command: "fd --glob"
+    fd_case:
+      command: "fd --ignore-case"
+    fd_hidden:
+      command: "fd --hidden"
+    fd_abs:
+      command: "fd --absolute-path"
+    fd_exec:
+      command: "fd --exec"
+    fd_exclude:
+      command: "fd --exclude"
+    fd_size:
+      command: "fd --size"
+    fd_owner:
+      command: "fd --owner"
+    fd_symbolic:
+      command: "fd --follow"
+  fzf:
+    fz:
+      command: "FZF_DEFAULT_OPTS=$(<$XDG_CONFIG_HOME/fzf/fzf-style-full-filesbat-dirseza) fzf"
+      fish: false
+      nu: false
+    hist:
+      command: "atuin search"
+  fuckmit:
+    fm:
+      command: "fuckmit"
+    fmd:
+      command: "fuckmit --dry-run"
+    fmi:
+      command: "fuckmit --interactive"
+    fmid:
+      command: "fuckmit --dry-run --interactive"
+  glow:
+    mdvw:
+      command: "glow"
+      reminder: false
+  jq:
+    jqv:
+      command: "jnv"
+    jqc:
+      command: "jq -c"
+    jqr:
+      command: "jq -r"
+    jqs:
+      command: "jq -S"
+  yq:
+    yqea:
+      command: "yq eval-all"
+    yqj:
+      command: "yq -o=json"
+    yqr:
+      command: "yq -r"
+    yqy:
+      command: "yq -P -oy"
+  lazydocker:
+    lzydckr:
+      command: "lazydocker"
+  ncdu:
+    diskuse:
+      command: "ncdu"
+    duofs:
+      command: "ncdu -x"
+  ripgrep:
+    rgf:
+      command: "rg --files"
+    rgfh:
+      command: 'rg --files --hidden --glob "!.git/*"'
+    rgh:
+      command: 'rg --hidden --glob "!.git/*"'
+    rgu:
+      command: 'rg --hidden --no-ignore --glob "!.git/*"'
+  starship:
+    starshipconfig:
+      command: "nano $XDG_CONFIG_HOME/starship.toml"
+      nu: false
+  tabiew:
+    tabiew:
+      command: "tw"
+      reminder: false
+  tmux:
+    tmuxconfig:
+      command: "nano $XDG_CONFIG_HOME/tmux/tmux.conf"
+      nu: 'nano (($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join ".config")) | path join "tmux" "tmux.conf")'
+    tmuxmain:
+      command: "tmux new-session -A -s main"
+    tmuxhome:
+      command: "tmuxmain"
+  zsh:
+    zshconfig:
+      command: false
+      zsh: "nano $ZDOTDIR/.zshrc"

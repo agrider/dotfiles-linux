@@ -1,0 +1,1 @@
+--style full --border --padding 1,2 --border-label ' emoji ' --input-label ' Search ' --header 'Enter: output emoji   Tab: multi-select' --preview-window 'right,45%,border-left,wrap'

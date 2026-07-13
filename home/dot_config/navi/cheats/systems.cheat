@@ -1,0 +1,69 @@
+% tmux, session
+
+# Attach or create a tmux session
+tmux new-session -A -s <session>
+
+$ session: tmux list-sessions -F '#S' 2>/dev/null
+
+% tmux, session
+
+# Switch tmux sessions with sesh
+sesh connect <session>
+
+$ session: sesh list 2>/dev/null
+
+% system, process
+
+# Open btop
+btop
+
+% system, process
+
+# Open bottom
+btm
+
+% disk
+
+# Analyze disk usage with gdu
+gdu <path>
+
+$ path: printf '%s\n' . "$HOME"
+
+% disk
+
+# Analyze disk usage with ncdu on one filesystem
+ncdu -x <path>
+
+$ path: printf '%s\n' . "$HOME"
+
+% files, rclone
+
+# List rclone remotes
+rclone listremotes
+
+% files, rclone
+
+# List remote directories
+rclone lsd <remote>
+
+$ remote: rclone listremotes 2>/dev/null
+
+% files, minio
+
+# List MinIO aliases
+mc alias list
+
+% files, minio
+
+# List a MinIO path
+mc ls <target>
+
+$ target: mc alias list 2>/dev/null | awk '{ print $1 }'
+
+% healthchecks, runitor
+
+# Wrap a command with runitor
+runitor <check> -- <command>
+
+$ check: printf '%s\n' "$CHECK_UUID" "$CHECK_SLUG"
+$ command: printf '%s\n' 'true' 'echo ok'

@@ -1,0 +1,45 @@
+---@type LazySpec
+return {
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    opts = function(_, opts)
+      opts.run_on_start = false
+      opts.ensure_installed = require("astrocore").list_insert_unique(opts.ensure_installed, {
+        "lua-language-server",
+        "stylua",
+        "bash-language-server",
+        "shellcheck",
+        "shfmt",
+        "fish-lsp",
+        "marksman",
+        "markdownlint",
+        "json-lsp",
+        "jq-lsp",
+        "yaml-language-server",
+        "taplo",
+        "dockerfile-language-server",
+        "docker-compose-language-service",
+        "hadolint",
+        "pyright",
+        "ruff",
+        "black",
+        "debugpy",
+        "gopls",
+        "gofumpt",
+        "goimports",
+        "golangci-lint",
+        "delve",
+        "rust-analyzer",
+        "codelldb",
+        "typescript-language-server",
+        "eslint-lsp",
+        "prettier",
+        "ruby-lsp",
+        "rubocop",
+        "solargraph",
+        "standardrb",
+        "tree-sitter-cli",
+      })
+    end,
+  },
+}

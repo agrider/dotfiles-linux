@@ -1,0 +1,543 @@
+bootstrap_dependencies:
+  - curl
+  - git
+  - install
+  - jq
+  - find
+  - sed
+  - tar
+  - unzip
+
+dependencies:
+  - name: argcomplete
+    method: uv
+    command: register-python-argcomplete
+    package: argcomplete
+  - name: emoji-fzf
+    method: uv
+    depends_on:
+      - fzf
+  - name: atool
+    method: system
+  - name: bash
+    method: system
+  - name: bison
+    method: system
+  - name: bsdtar
+    method: system
+  - name: bzip2
+    method: system
+  - name: c++
+    method: system
+  - name: catdoc
+    method: system
+  - name: cc
+    method: system
+  - name: cmake
+    method: system
+  - name: djvulibre
+    method: system
+  - name: exiftool
+    method: system
+  - name: ffplay
+    method: system
+  - name: ffmpegthumbnailer
+    method: system
+  - name: file
+    method: system
+  - name: fish
+    method: system
+  - name: gem
+    method: system
+  - name: gpg
+    method: system
+  - name: grc
+    method: system
+  - name: highlight
+    method: system
+  - name: imagemagick
+    method: system
+  - name: libdrm
+    method: system
+  - name: libcurl
+    method: system
+  - name: libevent
+    method: system
+  - name: libsystemd
+    method: system
+  - name: libudev
+    method: system
+  - name: libunwind
+    method: system
+  - name: make
+    method: system
+  - name: mediainfo
+    method: system
+  - name: mpv
+    method: system
+  - name: ncurses
+    method: system
+  - name: ninja
+    method: system
+  - name: odt2txt
+    method: system
+  - name: playerctl
+    method: system
+  - name: pkg-config
+    method: system
+  - name: poppler
+    method: system
+  - name: potrace
+    method: system
+  - name: python3
+    method: system
+  - name: python3-chardet
+    method: system
+  - name: python3-pip
+    method: system
+  - name: python3-pynvim
+    method: system
+  - name: python3-venv
+    method: system
+  - name: rsvg-convert
+    method: system
+  - name: ruby
+    method: system
+  - name: ruby-dev
+    method: system
+  - name: sed
+    method: system
+  - name: sqlite3
+    method: system
+  - name: sqlite3-dev
+    method: system
+  - name: trash-put
+    method: system
+  - name: unrar
+    method: system
+  - name: w3m
+    method: system
+  - name: wslview
+    method: installer
+  - name: xdg-open
+    method: system
+  - name: xlsx2csv
+    method: system
+  - name: xz
+    method: system
+  - name: zlib
+    method: system
+  - name: zstd
+    method: system
+  - name: zsh
+    method: system
+
+  - name: ctx7
+    method: npm
+  - name: curlie
+    method: go
+    package: github.com/rs/curlie@latest
+  - name: direnv
+    method: installer
+    installer:
+      type: github_release_executable
+      repo: direnv/direnv
+      binary: direnv
+      matches: ["direnv."]
+  - name: fuckmit
+    method: cargo
+    depends_on:
+      - git
+    cargo_args: ["--locked"]
+  - name: fq
+    method: go
+    package: github.com/wader/fq@latest
+  - name: glow
+    method: go
+    package: github.com/charmbracelet/glow/v2@latest
+  - name: jc
+    method: uv
+  - name: jnv
+    method: cargo
+  - name: sesh
+    method: go
+    package: github.com/joshmedeski/sesh/v2@latest
+    depends_on:
+      - tmux
+      - zoxide
+  - name: tabiew
+    method: cargo
+    command: tw
+    cargo_args: ["--locked"]
+
+  - name: atuin
+    method: installer
+    depends_on:
+      - jq
+  - name: bat
+    method: installer
+    command: bat
+    installer:
+      type: github_release_archive
+      repo: sharkdp/bat
+      binary: bat
+      post_install:
+        - name: build theme cache
+          run: on_apply
+          command: bat
+          args:
+            - cache
+            - --build
+  - name: blesh
+    method: installer
+    depends_on:
+      - bash
+      - xz
+  - name: bottom
+    method: installer
+    command: btm
+    installer:
+      type: github_release_archive
+      repo: ClementTsang/bottom
+      binary: btm
+      post_install:
+        - name: install shell completions
+          run: on_apply
+          optional: true
+          command: dotfiles_installer_install_github_completion_archive
+          args:
+            - ClementTsang/bottom
+            - btm
+            - completion
+  - name: btop
+    method: installer
+    depends_on:
+      - bzip2
+    command: btop
+    installer:
+      type: github_release_archive
+      repo: aristocratos/btop
+      binary: btop
+  - name: claude_code
+    method: npm
+    command: claude
+    package: "@anthropic-ai/claude-code@latest"
+  - name: codex
+    method: installer
+    command: codex
+    installer:
+      type: shell_script
+      url: https://chatgpt.com/codex/install.sh
+      shell: sh
+      env:
+        CODEX_INSTALL_DIR: "{bin_dir}"
+        CODEX_NON_INTERACTIVE: "1"
+  - name: antigravity
+    method: installer
+    command: agy
+    installer:
+      type: shell_script
+      url: https://antigravity.google/cli/install.sh
+      shell: bash
+      args: ["--dir", "{bin_dir}"]
+  - name: copilot
+    method: installer
+    command: copilot
+    installer:
+      type: shell_script
+      url: https://gh.io/copilot-install
+      shell: bash
+      env:
+        PREFIX: "{prefix}"
+  - name: eza
+    method: installer
+    command: eza
+    installer:
+      type: github_release_archive
+      repo: eza-community/eza
+      binary: eza
+  - name: fd
+    method: installer
+    command: fd
+    installer:
+      type: github_release_archive
+      repo: sharkdp/fd
+      binary: fd
+  - name: fontforge
+    method: installer
+    command: fontforge
+    optional_deps:
+      - potrace
+    installer:
+      type: github_release_executable
+      repo: fontforge/fontforge
+      binary: fontforge
+      matches: ["appimage"]
+  - name: fzf
+    method: installer
+    command: fzf
+    installer:
+      type: github_release_archive
+      repo: junegunn/fzf
+      binary: fzf
+  - name: go
+    method: installer
+  - name: gdu
+    method: installer
+  - name: gh
+    method: installer
+    installer:
+      type: github_release_archive
+      repo: cli/cli
+      binary: gh
+  - name: herdr
+    method: installer
+    command: herdr
+    installer:
+      type: github_release_executable
+      repo: ogulcancelik/herdr
+      binary: herdr
+  - name: htop
+    method: installer
+    depends_on:
+      - cc
+      - make
+      - pkg-config
+      - ncurses
+      - libunwind
+      - xz
+  - name: jq
+    method: installer
+  - name: k9s
+    method: installer
+    command: k9s
+    installer:
+      type: github_release_archive
+      repo: derailed/k9s
+      binary: k9s
+  - name: lazydocker
+    method: installer
+    depends_on:
+      - bash
+    command: lazydocker
+    installer:
+      type: shell_script
+      url: https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh
+      shell: bash
+      env:
+        DIR: "{bin_dir}"
+  - name: lazygit
+    method: installer
+    command: lazygit
+    installer:
+      type: github_release_archive
+      repo: jesseduffield/lazygit
+      binary: lazygit
+  - name: llmfit
+    method: installer
+    command: llmfit
+    installer:
+      type: shell_script
+      url: https://llmfit.axjns.dev/install.sh
+      shell: sh
+      args: ["--local"]
+  - name: mc
+    method: installer
+  - name: navi
+    method: installer
+    command: navi
+    installer:
+      type: github_release_archive
+      repo: denisidoro/navi
+      binary: navi
+  - name: ncdu
+    method: installer
+  - name: nushell
+    method: system
+    depends_on:
+      - gpg
+  - name: nvim
+    method: installer
+    optional_deps:
+      - cc
+      - make
+      - python3-pip
+      - python3-pynvim
+      - python3-venv
+      - go
+      - ruby
+      - ruby-dev
+      - gem
+      - rustup
+      - sqlite3
+      - sqlite3-dev
+      - xdg-open
+      - wslview
+      - ripgrep
+      - lazygit
+      - bottom
+      - gdu
+      - nvm
+  - name: nvm
+    method: installer
+    depends_on:
+      - jq
+  - name: ollama
+    method: installer
+    depends_on:
+      - zstd
+  - name: opencode
+    method: npm
+    command: opencode
+    package: "opencode-ai@latest"
+  - name: nvtop
+    method: installer
+    depends_on:
+      - cc
+      - c++
+      - cmake
+      - ninja
+      - pkg-config
+      - ncurses
+    optional_deps:
+      - libdrm
+      - libsystemd
+      - libudev
+  - name: pnpm
+    method: installer
+    depends_on:
+      - jq
+  - name: podliner
+    method: installer
+    optional_deps:
+      - mpv
+      - ffplay
+      - playerctl
+    installer:
+      type: github_release_archive
+      repo: timkicker/podliner
+      binary: podliner
+      matches: ["podliner"]
+  - name: ranger
+    method: installer
+    depends_on:
+      - python3
+    optional_deps:
+      - bat
+      - bzip2
+      - xz
+      - file
+      - python3-chardet
+      - atool
+      - bsdtar
+      - unrar
+      - w3m
+      - poppler
+      - imagemagick
+      - rsvg-convert
+      - ffmpegthumbnailer
+      - highlight
+      - exiftool
+      - mediainfo
+      - odt2txt
+      - djvulibre
+      - catdoc
+      - xlsx2csv
+      - sqlite3
+      - trash-put
+  - name: rclone
+    method: installer
+    installer:
+      type: github_release_archive
+      repo: rclone/rclone
+      binary: rclone
+      matches: ["rclone"]
+  - name: runme
+    method: installer
+    installer:
+      type: github_release_archive
+      repo: runmedev/runme
+      binary: runme
+      matches: ["runme"]
+  - name: ripgrep
+    method: installer
+    command: rg
+    installer:
+      type: github_release_archive
+      repo: BurntSushi/ripgrep
+      binary: rg
+  - name: runitor
+    method: installer
+    command: runitor
+    installer:
+      type: github_release_executable
+      repo: bdd/runitor
+      binary: runitor
+  - name: rustup
+    method: installer
+  - name: starship
+    method: installer
+    command: starship
+    installer:
+      type: shell_script
+      url: https://starship.rs/install.sh
+      shell: sh
+      args: ["--yes", "--bin-dir", "{bin_dir}"]
+  - name: tldr
+    method: installer
+    command: tldr
+    installer:
+      type: github_release_executable
+      repo: tealdeer-rs/tealdeer
+      binary: tldr
+      post_install:
+        - name: update tldr page cache
+          run: on_apply
+          optional: true
+          command: tldr
+          args:
+            - --quiet
+            - --update
+  - name: tmux
+    method: installer
+    depends_on:
+      - cc
+      - make
+      - pkg-config
+      - bison
+      - libevent
+      - ncurses
+  - name: uv
+    method: installer
+    command: uv
+    installer:
+      type: shell_script
+      url: https://astral.sh/uv/install.sh
+      shell: sh
+      env:
+        UV_INSTALL_DIR: "{bin_dir}"
+        UV_NO_MODIFY_PATH: "1"
+  - name: yq
+    method: installer
+    command: yq
+    installer:
+      type: github_release_executable
+      repo: mikefarah/yq
+      binary: yq
+  - name: zellij
+    method: installer
+    command: zellij
+    installer:
+      type: github_release_archive
+      repo: zellij-org/zellij
+      binary: zellij
+      rejects: ["no-web"]
+  - name: zinit
+    method: installer
+  - name: zoxide
+    method: installer
+    command: zoxide
+    installer:
+      type: github_release_archive
+      repo: ajeetdsouza/zoxide
+      binary: zoxide

@@ -1,0 +1,32 @@
+_dotfiles_fzf_find_completion() {
+  local cur prev
+  COMPREPLY=()
+
+  if declare -F _init_completion >/dev/null 2>&1; then
+    _init_completion || return
+  else
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD - 1]}"
+  fi
+
+  case "$prev" in
+    --root)
+      if declare -F _filedir >/dev/null 2>&1; then
+        _filedir -d
+      else
+        compopt -o dirnames 2>/dev/null || true
+      fi
+      return
+      ;;
+    --query)
+      return
+      ;;
+    --describe)
+      return
+      ;;
+  esac
+
+  COMPREPLY=($(compgen -W '--files --dirs --all --chezmoi --pass --emoji --packages --print --edit --page --copy --install --dry-run --list --root --query --multi --absolute --describe -h --help' -- "$cur"))
+}
+
+complete -F _dotfiles_fzf_find_completion fzf-find fzf-files fzf-dirs fzf-paths fzf-chezmoi fzf-pass fzf-emoji fzf-packages emoji-picker
